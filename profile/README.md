@@ -2,7 +2,7 @@
 
 # Ragmux
 
-**A self-hosted AI gateway. One OpenAI-compatible API in front of every provider, with retrieval built in.**
+**Self-hosted AI gateway: OpenAI- and Anthropic-compatible API with built-in RAG on PostgreSQL**
 
 [![Latest release](https://img.shields.io/github/v/release/Ragmux/ragmux?style=flat-square&color=2f81f7&label=release)](https://github.com/Ragmux/ragmux/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/Ragmux/ragmux/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Ragmux/ragmux/actions)
@@ -20,14 +20,14 @@
 
 ## What Ragmux is
 
-[**Ragmux**](https://github.com/Ragmux/ragmux) is a single-binary AI gateway written in Go.
-It sits between your applications and LLM providers, exposes one **OpenAI-compatible API**
-(and an Anthropic-compatible one), keeps provider credentials on the server, and can augment
-every request with **retrieval (RAG)** from documents you upload.
+[**Ragmux**](https://github.com/Ragmux/ragmux) is a self-hosted AI gateway: one OpenAI-compatible and Anthropic-compatible API in front of several LLM providers, with built-in retrieval (RAG) from your own documents. One Go binary and one PostgreSQL database with pgvector — no Redis, no separate vector database.
+
+It sits between your applications and LLM providers and keeps provider credentials on the
+server.
 
 All state — users, model connections, projects, documents, chunks, vectors and metrics —
-lives in one **PostgreSQL** database with the `pgvector` extension. No Redis, no separate
-vector database: one all-in-one container, or the gateway against your own PostgreSQL.
+lives in one **PostgreSQL** database with the `pgvector` extension: one all-in-one container,
+or the gateway against your own PostgreSQL.
 
 ```
 client  ──►  /v1/chat/completions · /v1/messages · /v1/embeddings · /mcp   (Bearer sk-proj-…)

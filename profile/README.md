@@ -67,8 +67,8 @@ docker run -d --name ragmux \
   ragmux/ragmux:latest
 ```
 
-Open <http://localhost:8765/admin/> and create the first administrator. Keep the
-`SECRET_KEY` with your backups, and pin a version instead of `latest` in production. Images
+Open <http://localhost:8765/admin/> and create the first administrator. Back the
+`SECRET_KEY` up, store it apart from the database dumps, and pin a version instead of `latest` in production. Images
 are published to Docker Hub as `ragmux/ragmux` and mirrored to `ghcr.io/ragmux/ragmux`; the
 gateway-only (`-app`) and ParadeDB (`-paradedb`) variants, Docker Compose and the first call
 are in the [repository README](https://github.com/Ragmux/ragmux#readme).
